@@ -58,12 +58,13 @@ export class AnthropicModelProvider implements ModelProvider {
       ...options.anthropicClientOptions,
     });
     // MiniMax manages prompt caching automatically and does not accept cache_control.
-    const isMiniMax = options.model === "MiniMax-M3.1-Flash" ||
-      options.model === "MiniMax-M3";
+    const alwaysAdaptive = options.model === "MiniMax-M3.1-Flash" ||
+      options.model === "MiniMax-M4";
+    const isMiniMax = alwaysAdaptive || options.model === "MiniMax-M3";
     this.#enablePromptCaching = !isMiniMax &&
       (options.enablePromptCaching ?? true);
-    // Flash always uses adaptive thinking; omit legacy budget/disabled settings.
-    if (options.model === "MiniMax-M3.1-Flash") {
+    // These models always use adaptive thinking and reject a fixed budget.
+    if (alwaysAdaptive) {
       this.#thinkingConfig = undefined;
     } else if (options.model === "MiniMax-M3" && options.thinkingBudget) {
       // M3 accepts adaptive thinking, not Claude's fixed token budget.
