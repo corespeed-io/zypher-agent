@@ -29,7 +29,12 @@ const anthropicResponse = [
 
 Deno.test("MiniMax Anthropic requests preserve model-specific defaults", async () => {
   for (
-    const model of ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3", "claude-sonnet-4-5"]
+    const model of [
+      "MiniMax-M4",
+      "MiniMax-M3.1-Flash",
+      "MiniMax-M3",
+      "claude-sonnet-4-5",
+    ]
   ) {
     for (const thinkingBudget of [undefined, 0, 1024]) {
       let body: Record<string, unknown> = {};
@@ -97,7 +102,12 @@ Deno.test("createModelProvider selects MiniMax protocol presets", () => {
     });
 
     for (
-      const modelId of ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3", "custom-model"]
+      const modelId of [
+        "MiniMax-M4",
+        "MiniMax-M3.1-Flash",
+        "MiniMax-M3",
+        "custom-model",
+      ]
     ) {
       const provider = createModelProvider(`${presetName}/${modelId}`, {
         apiKey: "test-key",
